@@ -20,16 +20,17 @@ void utf8ToFontEncoding(const char *src, char *dst, size_t dstSize,
     if (b < 0x80) {
       if (fontName == "wledFont_CompactSymbols" && src[si] == '~') {
         si++;
-        if (src[si] == '~') {
+        const uint8_t symbol = static_cast<uint8_t>(src[si]);
+        if (symbol == '~') {
           dst[di++] = '~';
           si++;
-        } else if (src[si] >= 32 && src[si] <= 127) {
-          if (src[si] == '@')
+        } else if (symbol >= 32 && symbol <= 127) {
+          if (symbol == '@')
             dst[di++] = static_cast<char>(230);
-          else if (src[si] == 'P')
+          else if (symbol == 'P')
             dst[di++] = static_cast<char>(224);
           else
-            dst[di++] = static_cast<char>(128 + (src[si] - 32));
+            dst[di++] = static_cast<char>(128 + (symbol - 32));
           si++;
         } else {
           dst[di++] = '~';
