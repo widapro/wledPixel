@@ -303,6 +303,10 @@ void testTextEncodingCompactSymbols() {
   CHECK_BYTE(encoded[3], '~');
   CHECK_BYTE(encoded[4], 'X');
   CHECK_BYTE(encoded[5], '~');
+
+  auto boundaryBytes = encodedBytes("~ ~\x7f~\x1f~\xc2\xb0",
+                                    "wledFont_CompactSymbols");
+  CHECK(boundaryBytes == std::vector<uint8_t>({128, 223, '~', 31, '~', 176}));
 }
 
 void testTextEncodingPixelFont() {
